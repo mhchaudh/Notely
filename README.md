@@ -1,34 +1,26 @@
-<img src="public/logo_invert.svg" alt="" width="56">
+<p align="center"><img src="public/logo_invert.svg" width="52" alt="Notely logo"></p>
+<h1 align="center">Notely</h1>
+<p align="center">A workspace for notes, documents and ideas.</p>
+<p align="center"><a href="https://notely-rho-three.vercel.app/"><strong>Open Notely</strong></a></p>
 
-# Notely
+<a href="https://notely-rho-three.vercel.app/"><img src="https://raw.githubusercontent.com/mhchaudh/Portfolio-2/main/public/Notely.png" alt="Notely workspace preview" width="100%"></a>
 
-A personal workspace for notes, documents and nested pages.
+## Features
 
-[Open Notely](https://notely-rho-three.vercel.app/) · `Next.js` `Convex` `BlockNote`
+- Block-based rich-text editing with BlockNote.
+- Nested pages, search, cover images and document publishing.
+- Real-time persistence and per-user document access.
+- Trash with archive and restore operations.
 
-## Workspace
+## Stack
 
-- Rich-text, block-based editing with BlockNote.
-- Nested canvases for organizing documents.
-- Real-time persistence through Convex.
-- Cover images and file storage through EdgeStore.
-- Archive, restore, search and publish pages.
+Next.js, React, TypeScript, Tailwind CSS, BlockNote, Clerk, Convex and EdgeStore.
 
-## Implementation
+The [canvas data model](convex/schema.ts) stores content, parent pages, ownership and publication state. Document operations live in [convex/canvas.ts](convex/canvas.ts).
 
-| Layer | Tools |
-| --- | --- |
-| Interface | Next.js, React, TypeScript, Tailwind CSS |
-| Editor | BlockNote |
-| Authentication | Clerk |
-| Database | Convex |
-| File storage | EdgeStore |
+## Development
 
-The canvas model stores page content, parent relationships, ownership and publication state. Indexed queries support the page tree and user-specific navigation.
-
-## Local development
-
-Configure Clerk, Convex and EdgeStore accounts. Set your Clerk keys and EdgeStore credentials in the local environment. Update [convex/auth.config.ts](convex/auth.config.ts) to use your own Clerk issuer and configure its Convex JWT template.
+Create Clerk, Convex and EdgeStore projects and configure their credentials locally. Update [convex/auth.config.ts](convex/auth.config.ts) with your Clerk issuer and create the Clerk Convex JWT template.
 
 ```bash
 npm install
@@ -42,7 +34,3 @@ npm run dev
 ```
 
 Open [localhost:3000](http://localhost:3000).
-
-## Source
-
-[app/](app/) — routes and pages · [components/](components/) — interface · [convex/canvas.ts](convex/canvas.ts) — document operations
